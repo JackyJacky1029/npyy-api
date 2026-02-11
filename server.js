@@ -15,6 +15,13 @@ app.get("/state", (req, res) => {
     res.json(state);
 });
 
+app.post("/investigate", (req, res) => {
+    const {id} = req.body;
+    if (!id) return res.status(400).json({error: "missing id"});
+    state[id] = true;
+    res.json({ok:true});
+})
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log("Server running");
